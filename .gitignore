@@ -1,0 +1,8 @@
+terraform/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+terraform/terraform.tfvars
+terraform/backend.pub
+terraform/crash.log
+

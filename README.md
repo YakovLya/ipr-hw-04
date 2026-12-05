@@ -107,7 +107,8 @@ for i in {1..10}; do curl -fsS --max-time 10 "51.250.85.254:80/"; echo; done
 
 в папке `/terraform` написал простенький скрипт
 
-чтобы запустить terraform код
+чтобы запустить terraform код (в коде в locals указать конфиги и нужные адреса)
+
 ```
 cd terraform
 terraform init

@@ -6,3 +6,4 @@ terraform/terraform.tfvars
 terraform/backend.pub
 terraform/crash.log
 
+**/.DS_STORE

@@ -1,0 +1,20 @@
+#cloud-config
+users:
+  - name: hwadmin
+    shell: /bin/bash
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    ssh_authorized_keys:
+      - ${jsonencode(ssh_public_key)}
+
+package_update: true
+packages:
+  - docker.io
+
+runcmd:
+  - [systemctl, enable, --now, docker]
+  - >
+    docker run -d --restart unless-stopped --name ipr-web
+    --hostname ${vm_name} -p 8080:8080
+    -e QUEUE_URL=http://127.0.0.1:9/unused -e RESULT_BUCKET=unused
+    -e SQS_ENDPOINT_URL=http://127.0.0.1:9 -e S3_ENDPOINT_URL=http://127.0.0.1:9
+    cr.yandex/crpnt321eg8cp4nfqpo0/cloud-hw4-api@sha256:415bab98267a82293faceed9370f62f8012835492c1d4a2a21517514b166e9ab
